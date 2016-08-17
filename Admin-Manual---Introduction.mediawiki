@@ -1,0 +1,11 @@
+=== Introduction ===
+Pika is the codename for an easy-to-use case management system,
+tailored to meet the specific needs of not-for-profit legal aid
+organizations.
+
+Pika is a website CMS; a web browser is all you need to start using
+the software.
+
+[[ Admin Manual - Preparing the Server | Preparing the Server ]]
+
+[[ Pika Admin Manual | Table of Contents]]
