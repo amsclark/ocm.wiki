@@ -1,5 +1,5 @@
 === Overview ===
-The following are instructions for upgrading an existing installation of Pika CMS to a Pika CMS 6.x release. These instructions assume you have an existing Pika site, you are familiar with MySQL database and Apache web server administration, and are using a CentOS 5/6/7 server to host your Pika site. Assistance is available if you have trouble upgrading this software! Simply contact us at support@pikasoftware.com or (888) 321-7452 x0.
+The following are instructions for upgrading an existing installation of Pika CMS to a Pika CMS 6.x release. These instructions assume you have an existing Pika site, you are familiar with MySQL database and Apache web server administration, and are using a CentOS 5/6/7 server to host your Pika site.
 # Download the latest Pika CMS 6 .ZIP file from pikasoftware.com/files/releases/.
 # Unzip the downloaded file. It will contain a "cms" directory and a “cms-custom" directory. The “cms” directory is the main code directory, and the “cms-custom” directory is the custom code directory.
 # Delete the “cms-custom” directory, it’s not needed for upgrades of existing sites.
