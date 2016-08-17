@@ -1,0 +1,42 @@
+== Introduction ==
+
+One of the largest changes we are implementing in Pika CMS 5.0 is the transition to a session based login system.  Older versions implemented a stateless HTTP authorization system which would prompt you at login (the ugly gray box) for your username and password.  Although this solution worked very well it also had significant limitations both aesthetically and in its behavior.
+
+A session based login system is one where upon login the user is given a unique token (or session identifier) that indicates that he/she is logged into the system.  This token is stored on the browser as a cookie and in the Pika database under the user_sessions table.  On subsequent page views the browser cookie is compared to the one stored in the database to determine if that user is authorized to access the system.
+
+== The Authorization Process ==
+
+When a user first navigates to a PIka CMS page the authorize() function is run to determine if they are logged into the system.  The system will check to see if the session/cookie has already been issued to that user and issue one if it hasn't and will display the login screen.  Its at this point that the user will enter in their username and password to the system and submit them for confirmation.  In the event that one or more of the username or password fields are blank or if the username and password doesn't match an error message is displayed describing the problem.
+
+If the username and password match the stored values in the database for that user a new cookie is issued with a session identifier code and an identical code is stored under the user_sessions table.  On subsequent page views this session id is checked first to see if it matches one of the entered records in the user_sessions database table (see Session Persistence & Verification).  Otherwise the login screen is displayed again and the user restarts from the beginning of the login process.
+
+== Session Persistence & Verification ==
+
+Each time a user logs into Pika a user_session entry is created, this entry is then used on subsequent views to keep track of the authentication status of that user.  The table uses the session identifier (or session_id - a randomly assigned string of characters and numbers - example: tgbe1pj6iq7ihruo4bqs2b9mb8qfvdrk) as the table key.  This session id is compared to the session id contained in the browser cookie stored on the users computer.  If a match is discovered several other actions and checks are also executed to verify the identity of the person connecting.
+
+* The system checks to see if this session has been logged out (logout = 1).
+* The requesters ip address and browser user agent are compared to the stored value in the user_session table.
+* If the last_updated timestamp of the user_sessions record exceeds the session_timeout specified under System Settings.
+
+If any of the above verifications fail the logon screen is displayed.  Otherwise, a new session id is generated and passed to the client and the user_session record is updated to match and the page is displayed.
+
+== The pikaAuth class ==
+
+The mechanisms that implement the authorization system in Pika 5 are implemented in the library class pikaAuth and the storage adapter class pikaAuthDB.  The pikaAuth library class manages all aspects of the user interaction with the user_session table as well as  the persistence of user sessions from one page view to the next.  The class is patterned as a Singleton containing a protected construct function instatiated with a public getInstance() method to ensure that there is only one instance of the authorization class at any time.  The primary function of pikaAuth is the authenticate() method which accepts an identity, a credential, and optionally an instance of a pikaAuth adapter class (pikaAuthDB for example), however it will default to the pikaAuthDB adapter class if none is specified.  At the moment pikaAuthDB is the only adapter class that exists, however, the method was designed this way to enable other adapter methods to be added (ex. LDAP or OpenID - if when they are implemented).
+
+== The pikaAuthDB adapter ==
+
+The pikaAuthDB class manages all aspects of interaction between the users table and is the class that checks the identity and credential at login against the stored values in the database.  The function is designed to be flexible, enabling  you to specify which table, identity, credential, and hashing functions are used when an authorization request is received.
+
+== New Features ==
+
+The new authorization allows us to control virtually every aspect of the login process and subsequent page views using sessions.  As a result we can now add features that were difficult or impossible to create under the old HTTP authorization system.  Beginning with PIka 5 these features include:
+
+* The ability for users to log out of Pika without closing the browser
+* The ability to set an idle session timeout (auto-logoff)
+* The ability to monitor logins by users (the user_sessions table contains timestamps indicating the length of time a user is logged into the system)
+* The ability to have multiple front end copies of pika running off the same database on different servers
+
+[[ Admin Manual - Running a Secure Web Server | Running a Secure Web Server ]] | [[Admin Manual - Customization | Customization]]
+
+[[ Pika Admin Manual | Table of Contents ]]
