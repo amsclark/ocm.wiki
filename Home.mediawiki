@@ -1,0 +1,4 @@
+Welcome to OCM Documentation!
+
+* [[OCM User Manual]]
+* [[OCM Admin Manual]]
