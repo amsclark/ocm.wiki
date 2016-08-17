@@ -1,0 +1,28 @@
+Every field from the cases table in the Pika database is available for
+use as a template code.
+*Pika will also use every field from the primary client's record in the contacts table as a template code.
+Here are some additional template codes that are provided as a
+convenience:
+*<code>%%[client]%%</code> - primary client's first and last name
+*<code>%%[opposing]%%</code> - the opposing party's first and last name
+*<code>%%[counsel]%%</code> - the primary counsel first and last name
+*<code>%%[opp_counsel]%%</code> - the opposing counsel's first and last name
+*<code>%%[recipient]%%</code> - first and last name of the person receiving the generated form letter
+*<code>%%[recipient_salutation]%%</code> - the recipient's name, formatted for use in an opening salutation ("Ms. Smith", "Mr. Jones", etc.) data field tags
+*<code>%%[current_date]%%</code> - displays the date on which the document was assembled
+*<code>%%[extra_text1]%%</code> - display any text that was entered in the first Extra Text field on the document assembly form in Pika
+*<code>%%[extra_text2]%%</code> - display any text that was entered in the second Extra Text field on the document assembly form in Pika
+*<code>%%[extra_text3]%%</code> - display any text that was entered in the third Extra Text field on the document assembly form in Pika
+*<code>%%[full_address]%%</code> - displays the street address, city, state and ZIP code in a well-formatted manner
+
+This series of tags will display a list of all a case's referal agencies,
+including the agency name, address and phone number:
+<pre>%%[begin:referral_agencies]%%
+%%[last_name]%%
+%%[full_address]%%
+%%[full_phone]%%
+%%[end:referral_agencies]%%</pre>
+
+[[Admin Manual - HTML Fields and Template Tags | HTML Fields and Template Tags]] | [[Admin Manual - Creating a Self-Signed SSL Certificate | Creating a Self-Signed SSL Certificate]]
+
+[[ Pika Admin Manual | Table of Contents ]]
