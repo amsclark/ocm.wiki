@@ -16,13 +16,7 @@
 
 * [[ Admin Manual - Document Assembly | Document Assembly ]]
 
-* [[ Admin Manual - Installing an ODBC Connection | Installing an ODBC Connection ]]
-
-* [[ Admin Manual - Reporting with Microsoft Access | Reporting with Microsoft Access ]]
-
-* [[ Admin Manual - Mail Merge with Microsoft Word | Mail Merge with Microsoft Word ]]
-
-* [[ Admin Manual - Upgrades | Upgrades ]]
+* [[ Upgrades | Upgrades ]]
 
 * [[ Admin Manual - HTML Fields and Template Tags | HTML Fields and Template Tags ]]
 
