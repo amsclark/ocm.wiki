@@ -1,0 +1,29 @@
+OCM (formerly Pika CMS) is a web application that allows not-for-profit legal firms to track information on its clients and cases over the internet.  OCM provides staff the ability to access this case information from any computer that is connected to the Internet.
+
+== Table of Contents ==
+
+- [[Beginning a Pika Session]]<br>
+- [[Setting Personal Preferences in Pika]]<br>
+- [[Starting an Intake]]<br>
+- [[Duplicate Intakes]]<br>
+- [[Assigning an Advocate]]<br>
+- [[Reviewing a New Intake]]<br>
+- [[Financial Eligibility Review]]<br>
+- [[Citizenship Status Eligibility]]<br>
+- [[Conflict Checking]]<br>
+- [[Case Functions]]<br>
+- [[A Note About Case Notes]]<br>
+- [[Document Assembly]]<br>
+- [[Using Reports]]<br>
+- [[Using MegaReport]]<br>
+- [[System Settings]]<br>
+- [[Using the Calendar]]<br>
+- [[Adding Timeslips]]<br>
+- [[Changing a Username or Password]]<br>
+- [[Creating Form Letters]]<br>
+- [[How to Set Up a New User Account]]<br>
+- [[Merging Duplicate Contacts]]<br>
+- [[Editing Menus]]
+
+
+[[Category:User's Manual]]
