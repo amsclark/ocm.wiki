@@ -1,4 +1,4 @@
-Here's how to update OCM to use the 2016 Federal Poverty Guidelines.
+Here's how to update the CMS to use the 2016 Federal Poverty Guidelines.
 
 * Log in under a user account with "system"-level access.
 
