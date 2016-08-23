@@ -8,6 +8,8 @@
 
 * [[ Admin Manual - Configuration | Configuration ]]
 
+* [[ Poverty Guidelines | Updating Poverty Guidelines ]]
+
 * [[ Admin Manual - Running a Secure Web Server | Running a Secure Web Server ]]
 
 * [[ Admin Manual - Authorization | Authorization ]]
