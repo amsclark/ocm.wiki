@@ -1,14 +1,14 @@
 Here's how to update OCM to use the 2016 Federal Poverty Guidelines.
 
-1. Log in under a user account with "system"-level access.
+* Log in under a user account with "system"-level access.
 
-2. Open the Site Map.
+* Open the Site Map.
 
-3. Click on "Menus".
+* Click on "Menus".
 
-4. Click on "poverty". You may also need to click on "Switch to classic mode".
+* Click on "poverty". You may also need to click on "Switch to classic mode".
 
-5. Use copy-and-paste to replace the existing text with the following
+* Use copy-and-paste to replace the existing text with the following
 for programs in the lower 48 states:
 
 0 | 4160  
@@ -45,6 +45,6 @@ for programs in the lower 48 states:
 7 | 42230  
 8 | 47010  
 
-6. Click "Save".
+* Click "Save".
 
-7. Success!  Your new poverty guidelines are installed.
+* Success!  Your new poverty guidelines are installed.
