@@ -11,8 +11,8 @@ Here's how to update OCM to use the 2016 Federal Poverty Guidelines.
 5. Use copy-and-paste to replace the existing text with the following
 for programs in the lower 48 states:
 
-0 | 4160
-1 | 11880
+    0 | 4160
+    1 | 11880
 2 | 16020
 3 | 20160
 4 | 24300
