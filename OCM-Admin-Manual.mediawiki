@@ -1,27 +1,34 @@
+=== OCM Admin Manual ===
+
+For whoever installs and runs OCM.
+
+==== Getting it running ====
+
 * [[ Admin Manual - Introduction | Introduction ]]
-
-* [[ Admin Manual - Preparing the Server | Preparing the Server ]]
-
+* [[ Admin Manual - Preparing the Server | Preparing the Server ]] — requirements, sizing, TLS, backups
+* [[ Installation with Docker ]] — recommended
+* [[ Installation without Docker ]] — Apache, PHP and MariaDB directly on a server
+* [[ Admin Manual - Installation | Installation ]] — which path to pick, and troubleshooting
 * [[ Admin Manual - Preparing Your PC | Preparing Your PC ]]
-
-* [[ Admin Manual - Installation | Installation ]]
-
 * [[ Admin Manual - Configuration | Configuration ]]
 
+==== Running it ====
+
+* [[ Admin Manual - Authorization | Authorization ]] — users, groups and permissions
+* [[ System Settings ]]
 * [[ Poverty Guidelines | Updating Poverty Guidelines ]]
-
+* [[ Upgrades ]]
 * [[ Admin Manual - Running a Secure Web Server | Running a Secure Web Server ]]
+* [[ Admin Manual - Creating a Self-Signed SSL Certificate | Creating a Self-Signed SSL Certificate ]]
 
-* [[ Admin Manual - Authorization | Authorization ]]
+==== Customizing it ====
 
 * [[ Admin Manual - Customization | Customization ]]
-
-* [[ Admin Manual - Document Assembly | Document Assembly ]]
-
-* [[ Upgrades | Upgrades ]]
-
 * [[ Admin Manual - HTML Fields and Template Tags | HTML Fields and Template Tags ]]
-
+* [[ Editing Menus ]]
+* [[ Admin Manual - Document Assembly | Document Assembly ]]
 * [[ Admin Manual - Document Generation Tags | Document Generation Tags ]]
 
-* [[ Admin Manual - Creating a Self-Signed SSL Certificate | Creating a Self-Signed SSL Certificate ]]
+----
+
+[[Home | Documentation home]]

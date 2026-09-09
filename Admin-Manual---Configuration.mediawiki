@@ -44,4 +44,4 @@ Pika CMS has security features which allow the system administrator to limit use
 
 [[Admin Manual - Installation | Installation]] | [[Admin Manual - Running a Secure Web Server | Running a Secure Web Server]]
 
-[[ Pika Admin Manual | Table of Contents]]
+[[ OCM Admin Manual | Table of Contents]]

@@ -38,12 +38,12 @@ the terms of the Gnu Public License.
 An HTML (or web page) editor is required for adding or removing custom fields. Macromedia Dreamweaver is the editor used in all examples in this document. 
 
 ==== Reporting Applications ====
-Many programs use Microsoft Access for writing reports. Please read [[Admin Manual - Reporting with Microsoft Access | Reporting with Microsoft Access]] for instructions on using Microsoft Access with your Pika database.
+Many programs use Microsoft Access for writing reports, connected to the OCM database over ODBC. The page that described how to set that up did not survive the import of this wiki.
 
 ==== Word Processor ====
 A word processor is needed to create form letters, envelopes, labels, etc. for document assembly. The Pika database can also be used as the data source for a mail merge. Corel WordPerfect, Microsoft Word
-and Sun StarOffice are all compatible with Pika. See [[Admin Manual - Document Assembly | Document Assembly]] for information on document assembly and [[Admin Manual -  Mail Merge with Microsoft Word |  Mail Merge with Microsoft Word]] for information on mail merges.
+and OpenOffice are all compatible with OCM. See [[Admin Manual - Document Assembly | Document Assembly]] for information on document assembly. The separate page on mail merges with Microsoft Word did not survive the import of this wiki.
 
 [[Admin Manual - Preparing the Server | Preparing the Server]] | [[Admin Manual - Installation | Installation]]
 
-[[ Pika Admin Manual | Table of Contents]]
+[[ OCM Admin Manual | Table of Contents]]

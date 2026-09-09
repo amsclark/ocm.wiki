@@ -3,7 +3,7 @@ By Matthew Friedlander<br/>
 
 == Pika 4 Template Tags: An Overview ==
 
-This section is directed at Pika 4.0+ users, for users of previous versions the old template guide has been moved [[ Admin Manual - HTML Fields and Template Tags Pika 3.x | here ]]
+This section describes OCM 4.0 and later. The guide for versions before 4.0 did not survive the import of this wiki.
 
 Included below is a listing of the types of template tags that are supported by default in Pika CMS 4.  The new Pika 4 templating library (pikaTempLib.php) also allows you to add new template tags and customize the tags below via the template plug-in system.
 
@@ -632,6 +632,6 @@ Filing Date:<br/>
 
 
 
-[[Admin Manual - Upgrades | Upgrades]] | [[Admin Manual - Document Generation Tags | Document Generation Tags]]
+[[Upgrades | Upgrades]] | [[Admin Manual - Document Generation Tags | Document Generation Tags]]
 
-[[ Pika Admin Manual | Table of Contents ]]
+[[ OCM Admin Manual | Table of Contents ]]

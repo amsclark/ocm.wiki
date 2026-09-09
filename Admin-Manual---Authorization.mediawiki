@@ -39,4 +39,4 @@ The new authorization allows us to control virtually every aspect of the login p
 
 [[ Admin Manual - Running a Secure Web Server | Running a Secure Web Server ]] | [[Admin Manual - Customization | Customization]]
 
-[[ Pika Admin Manual | Table of Contents ]]
+[[ OCM Admin Manual | Table of Contents ]]

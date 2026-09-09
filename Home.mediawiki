@@ -1,4 +1,26 @@
-Welcome to OCM Documentation!
+Welcome to the OCM documentation.
 
-* [[OCM User Manual]]
-* [[OCM Admin Manual]]
+OCM is a case management system for not-for-profit legal aid organizations. It runs in a web browser, and is free software under the GPL v2.
+
+=== Getting it running ===
+
+* '''[[Installation with Docker]]''' — two commands, nothing to install on the host. Start here.
+* [[Installation without Docker]] — Apache, PHP and MariaDB on a server you manage.
+* [[Admin Manual - Preparing the Server | Preparing the Server]] — what OCM needs, and how to size it.
+
+=== Manuals ===
+
+* [[OCM User Manual]] — for the people using it day to day: intakes, cases, calendar, reports.
+* [[OCM Admin Manual]] — for whoever runs it: configuration, users and permissions, customization, upgrades.
+
+=== Elsewhere ===
+
+* [https://github.com/amsclark/ocm Source code]
+* [https://github.com/amsclark/ocm/blob/master/SECURITY.md Security policy] — supported versions, scope, and how to report a vulnerability
+* [https://github.com/amsclark/ocm/issues Issues]
+
+=== About these pages ===
+
+This wiki was imported from an older MediaWiki installation and some of it shows its age. The installation and server pages have been rewritten and are current. Elsewhere, screenshots did not survive the import, and a few pages describing Microsoft Access reporting and ODBC connections were lost with it.
+
+If a page contradicts the two installation pages above, the installation pages are right.

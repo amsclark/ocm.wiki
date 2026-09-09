@@ -1,100 +1,38 @@
-The following instructions detail the procedure for installing a Pika CMS site on a Linux, Mac OS or Windows server.  It assumes you have a Windows desktop set up with a P: drive that points to the "pika" user account home directory on the Pika server.  These instructions can be repeated if you need to install more than one Pika site on a single server.
+=== Installation ===
 
-=== Installing a Pika Site on a Linux Server ===
-# Create a user account named "pika" on the Linux server.
-# Set up a P: drive that is mapped to "/home/pika" on the Linux server using WebDrive/SSH, Samba, or similar methods.
-#Download the .ZIP file for the most recent release of Pika CMS from [http://www.pikasoftware.com/files/releases/ www.pikasoftware.com] to your desktop PC.
-#Unzip the downloaded file. It will unzip to a folder named "pika_cms-NNN" and a folder named "pika_cms-NNN-custom".
-#Choose a unique name for this site. Use only lowercase letters, no spaces. For the purposes of this document, the name "sitename" will be used.
-#Connect to your Pika network drive. This is assumed to be P:.
-#Rename the "pika_cms-NNN" folder that you just unzipped to "sitename".
-#Move the "sitename" folder from your desktop PC to P:.
-#Rename the "pika_cms-NNN-custom" folder on your desktop PC to "sitename-custom" and then move it to P:.
-#Add following line to Apache's httpd.conf configuration file on the server:
-<code>Alias /sitename /home/pika/sitename</code>
-On Linux, this file is usually at /etc/httpd/conf/httpd.conf.
-#Restart Apache on the server with the following command: 
-<code>> service httpd restart</code>.
-#Create a new MySQL database named sitename from the command line.
-<code>> mysqladmin -u root -p create sitename</code>
-#Load all SQL files in /home/pika/sitename/app/sql/install into the new database from the command line.  The structure.sql file needs to loaded first otherwise the default-user.sql, default-groups.sql, and reset-counters.sql loads will fail.
-<code>> cat /home/pika/sitename/app/sql/install/structure.sql | mysql -u root -p sitename<br>
-> cat /home/pika/sitename/app/sql/install/default-user.sql | mysql -u root -p sitename<br>
-> cat /home/pika/sitename/app/sql/install/default-groups.sql | mysql -u root -p sitename<br>
-> cat /home/pika/sitename/app/sql/install/reset-counters.sql | mysql -u root -p sitename<br>
-> cat /home/pika/sitename/app/sql/install/menus.sql | mysql -u root -p sitename
-</code>
-#Set a new password for the default "pikasupport" account with the following SQL: 
-<code>UPDATE users SET password=MD5('newpassword');</code>
-#Edit P:\sitename-custom\config\settings.php, add the hostname of the MySQL server, the name of the new database, plus the MySQL username and password Pika should use to access it.
-#If you have any customizations, copy the custom files into the P:/sitename-custom/ folder.
+There are two ways to install OCM. Pick one.
 
-=== Installing a Pika Site on a Mac OS Server ===
-# Create a user account named "pika" on the Mac OS server.
-# Set up a P: drive that is mapped to "/Users/pika" on the Mac OS server using WebDrive/SSH, Samba, or similar methods.
-#Download the .ZIP file for the most recent release of Pika CMS from [http://www.pikasoftware.com/files/releases/ www.pikasoftware.com] to the server.
-#Unzip the downloaded file. It will unzip to a folder named "pika_cms-NNN" and a folder named "pika_cms-NNN-custom".
-#Choose a unique name for this site. Use only lowercase letters, no spaces. For the purposes of this document, the name "sitename" will be used.
-#Connect to your Pika network drive. This is assumed to be P:.
-#Rename the "pika_cms-NNN" folder that you just unzipped to "sitename".
-#Move the "sitename" folder from your desktop PC to P:.
-#Rename the "pika_cms-NNN-custom" folder on your desktop PC to "sitename-custom" and then move it to P:.
-#Add following line to Apache's httpd.conf configuration file:
-<code>Alias /sitename /home/pika/sitename</code>
-On Mac OS, this file is at /etc/httpd/httpd.conf.
-#Restart Apache; stop and restart Personal Web Sharing from the Sharing system preferences pane.
-#Create a new MySQL database named sitename.
-#*<code>> mysqladmin -u root -p create sitename</code>
-#Load all SQL files in /home/pika/sitename/app/sql/install into the new database from the command line.  The structure.sql file needs to loaded first otherwise the default-user.sql, default-groups.sql, and reset-counters.sql loads will fail.
-<code>> cat /Users/pika/sitename/app/sql/install/structure.sql | mysql -u root -p sitename<br>
-> cat /Users/pika/sitename/app/sql/install/default-user.sql | mysql -u root -p sitename<br>
-> cat /Users/pika/sitename/app/sql/install/default-groups.sql | mysql -u root -p sitename<br>
-> cat /Users/pika/sitename/app/sql/install/reset-counters.sql | mysql -u root -p sitename<br>
-> cat /Users/pika/sitename/app/sql/install/menus.sql | mysql -u root -p sitename
-</code>
-#Set a new password for the default "pikasupport" account with the following SQL: 
-#*<code>UPDATE users SET password=MD5('newpassword');</code>
-#Edit /Users/pika/sitename-custom/config/settings.php, add the hostname of the MySQL server, the name of the new database, plus the MySQL username and password Pika should use to access it.
-#If you have any customizations, copy the custom files into the /Users/pika/sitename-custom/ folder, replacing the default files.
+* '''[[Installation with Docker]]''' — two commands, nothing to install on the host. This is the recommended path, and the quickest way to try OCM before committing to a server build.
+* '''[[Installation without Docker]]''' — Apache, PHP and MariaDB installed directly on a Debian, Ubuntu or RHEL-family server.
 
-=== Installing a Pika Site on a Windows Server ===
-# Create a user account named "pika" on the Windows server.
-# Set up a P: drive that is mapped to "C:\Users\pika" on the Windows server using Windows Network Shares or similar methods.
-#Download the .ZIP file for the most recent release of Pika CMS from [http://www.pikasoftware.com/files/releases/ www.pikasoftware.com] to the server.
-#Unzip the downloaded file. It will unzip to a folder named "pika_cms-NNN" and a folder named "pika_cms-NNN-custom".
-#Choose a unique name for this site. Use only lowercase letters, no spaces. For the purposes of this document, the name "sitename" will be used.
-#Connect to your Pika network drive. This is assumed to be P:.
-#Rename the "pika_cms-NNN" folder that you just unzipped to "sitename".
-#Move the "sitename" folder from your desktop PC to P:.
-#Rename the "pika_cms-NNN-custom" folder on your desktop PC to "sitename-custom" and then move it to P:.
-#Add following line to Apache's httpd.conf configuration file:
-<code>Alias /sitename "C:\Users\pika\sitename"</code>
-On Windows, it is usually at C:\Program Files\Apache Group\Apache2\conf\httpd.conf.
-#Restart Apache by restarting the Apache Web Server system service.
-#Create a new MySQL database named sitename.
-#*<code>> mysqladmin -u root -p create sitename</code>
-#Load all SQL files in /home/pika/sitename/app/sql/install into the new database from the command line.  The structure.sql file needs to loaded first otherwise the default-user.sql, default-groups.sql, and reset-counters.sql loads will fail.
-<code>> type C:\Users\pika\sitename\app\sql\install\structure.sql | mysql -u root -p sitename<br>
-> type C:\Users\pika\sitename\app\sql\install\default-user.sql | mysql -u root -p sitename<br>
-> type C:\Users\pika\sitename\app\sql\install\default-groups.sql | mysql -u root -p sitename<br>
-> type C:\Users\pika\sitename\app\sql\install\reset-counters.sql | mysql -u root -p sitename<br>
-> type C:\Users\pika\sitename\app\sql\install\menus.sql | mysql -u root -p sitename
-</code>
-#Set a new password for the default "pikasupport" account with the following SQL: 
-#*<code>UPDATE users SET password=MD5('newpassword');</code>
-#Edit C:\Users\pika\sitename-custom\config\settings.php, add the hostname of the MySQL server, the name of the new database, plus the MySQL username and password Pika should use to access it.
-#If you have any customizations, copy the custom files into the C:\Users\pika\sitename-custom\ folder, replacing the default files.
+Read [https://github.com/amsclark/ocm/blob/master/SECURITY.md SECURITY.md] before either. It states what this repository is, what is in scope, and how to report a vulnerability.
 
-=== Troubleshooting Errors ===
-If you see an error that looks like this:
+=== A note on the older instructions ===
+
+Earlier versions of this page described installing a "Pika CMS site" by unzipping a release from pikasoftware.com onto a mapped <code>P:</code> drive and loading five SQL files. None of that applies now.
+
+Specifically:
+
+* There is one schema file, <code>cms/app/sql/install/new_install.sql</code>. The five files it replaced (<code>structure.sql</code>, <code>default-user.sql</code>, <code>default-groups.sql</code>, <code>reset-counters.sql</code>, <code>menus.sql</code>) no longer exist.
+* Releases come from [https://github.com/amsclark/ocm the GitHub repository], not from pikasoftware.com.
+* Passwords are not set with <code>MD5()</code>. OCM verifies with <code>password_verify()</code>.
+
+=== Troubleshooting ===
+
+If you see an error like this:
+
 <pre>
-Cannot modify header information - headers already sent by (output started at /var/www/sitename-custom/config/settings.php:33)
-File: /var/www/sitename/app/lib/pl.php
-Line: 157 
+Cannot modify header information - headers already sent by
+(output started at /var/www/html/cms-custom/config/settings.php)
+File: /var/www/html/cms/app/lib/pl.php
 </pre>
-The problem is that the variable ''base_directory'' in the '''settings.php''' file has an incorrect path.
 
+the <code>base_directory</code> value in <code>settings.php</code> is wrong. It must be the filesystem path to the <code>cms</code> directory, with no trailing slash. The message names <code>settings.php</code> and reads like a syntax error in that file, which is misleading — the file is fine, the path in it is not.
 
-[[Admin Manual - Preparing Your PC | Preparing Your PC]] | [[Admin Manual - Configuration | Configuration]]
+If a page is blank, or very short, with no error shown: that is a PHP fatal error. In this codebase a fatal error returns HTTP 200 with a nearly empty body, so neither the browser nor an uptime check will report anything wrong. The message is in the web server error log.
 
-[[ Pika Admin Manual | Table of Contents]]
+----
+
+[[Admin Manual - Preparing the Server | Preparing the Server]] | [[Admin Manual - Configuration | Configuration]]
+
+[[OCM Admin Manual | Table of Contents]]

@@ -51,6 +51,6 @@ displayed in your browser window, or you might be prompted to save
 the document on your hard drive. To change this behavior, see your
 browser's manual.
 
-[[Admin Manual - Customization | Customization]] | [[Admin Manual - Installing an ODBC Connection | Installing an ODBC Connection]]
+[[Admin Manual - Customization | Customization]]
 
-[[ Pika Admin Manual | Table of Contents ]]
+[[ OCM Admin Manual | Table of Contents ]]

@@ -40,4 +40,4 @@ Once the MySQL user account is created, change the database username and passwor
 
 [[Admin Manual - Configuration | Configuration]] | [[Admin Manual - Authorization | Authorization]]
 
-[[ Pika Admin Manual | Table of Contents ]]
+[[ OCM Admin Manual | Table of Contents ]]

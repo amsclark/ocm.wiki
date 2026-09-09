@@ -8,4 +8,4 @@ the software.
 
 [[ Admin Manual - Preparing the Server | Preparing the Server ]]
 
-[[ Pika Admin Manual | Table of Contents]]
+[[ OCM Admin Manual | Table of Contents]]

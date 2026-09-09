@@ -1,6 +1,6 @@
 === What Customization Can Do ===
 Most programs need to track specialized data for local funding sources. With this in mind, Pika provides a framework for customizing the case, contact and activity screens. Data fields can be added or removed, the order and layout of fields can be changed, and case tab screens can be added or removed. This document will walk the reader, step by step, through the process of using the Pika
-customization framework. These instructions assume you have read [[Admin Guide - Preparing Your PC | Preparing Your PC ]] and have set up a P: drive to your Pika site, and have installed MYSQLCC and Macromedia Dreamweaver on your desktop PC. (Other software can be used in place of MYSQLCC and Dreamweaver, if you have a preference, but these instructions may not match completely with other applications.)
+customization framework. These instructions assume you have read [[Admin Manual - Preparing Your PC | Preparing Your PC ]] and have set up a P: drive to your Pika site, and have installed MYSQLCC and Macromedia Dreamweaver on your desktop PC. (Other software can be used in place of MYSQLCC and Dreamweaver, if you have a preference, but these instructions may not match completely with other applications.)
 
 === Adding a New Field to Pika ===
 The procedure for adding a new field to a Pika screen consists of four steps. First, add a column to a database table to store the contents of this field. Second, make Pika aware that a new field has been added for that table. Third, the field can be added to that screen's HTML template file. Finally, a copy is made of the modified file so it can be re-applied after future upgrades.
@@ -100,4 +100,4 @@ The second value is the label that will appear on the menu.
 
 [[Admin Manual - Running a Secure Web Server | Running a Secure Web Server]] | [[Admin Manual - Document Assembly | Document Assembly]]
 
-[[Pika Admin Manual | Table of Contents]]
+[[OCM Admin Manual | Table of Contents]]

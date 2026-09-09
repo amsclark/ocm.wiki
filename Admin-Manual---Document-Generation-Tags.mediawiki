@@ -25,4 +25,4 @@ including the agency name, address and phone number:
 
 [[Admin Manual - HTML Fields and Template Tags | HTML Fields and Template Tags]] | [[Admin Manual - Creating a Self-Signed SSL Certificate | Creating a Self-Signed SSL Certificate]]
 
-[[ Pika Admin Manual | Table of Contents ]]
+[[ OCM Admin Manual | Table of Contents ]]
