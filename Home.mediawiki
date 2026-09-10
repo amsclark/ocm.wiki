@@ -12,6 +12,7 @@ OCM is a case management system for not-for-profit legal aid organizations. It r
 
 * [[Multi-Factor Authentication]] — a TOTP code on top of the password.
 * [[Single Sign-On]] — OpenID Connect instead of the password, against Google Workspace, Microsoft Entra ID, or any other OpenID Connect provider.
+* [[Re-Authentication]] — the password is asked for again before a password change, a user edit, or a settings change.
 
 === Sending cases to another organization ===
 
