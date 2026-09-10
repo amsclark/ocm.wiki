@@ -14,6 +14,7 @@ OCM is a case management system for not-for-profit legal aid organizations. It r
 * [[Single Sign-On]] — OpenID Connect instead of the password, against Google Workspace, Microsoft Entra ID, or any other OpenID Connect provider.
 * [[Re-Authentication]] — the password is asked for again before a password change, a user edit, or a settings change.
 * [[Session Address Pin]] — a session only continues from the network and the browser it started in.
+* [[Forced Password Change]] — a password an administrator set has to be replaced by its owner at the next sign-in.
 
 === Sending cases to another organization ===
 
