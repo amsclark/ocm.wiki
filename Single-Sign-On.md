@@ -246,9 +246,43 @@ here, whether an account is disabled, whether it has been moved to SSO.
 
 ## Signing out
 
-The button signs the user out of OCM. It does not sign them out at the
-provider, so clicking sign-in again usually returns them straight to OCM
-without a prompt. Provider-side single logout is not implemented.
+By default the button signs the user out of OCM only. The provider still holds
+a live session, so clicking sign-in again returns them straight to OCM without
+a prompt. On a shared machine that means the next person at the keyboard gets
+the previous person's account.
+
+Turn on **End the Provider Session on Sign-Out** in the Single Sign-On section
+of **System > Settings** to also send the browser to the provider to sign out
+there.
+
+**Register the return address at the provider first.** The provider will only
+send the user back to a URL it has been told about in advance. If you skip this
+step, the user sees the provider's error page instead of the OCM login page.
+
+* **Microsoft Entra ID.** App registration > **Authentication** > **Front-channel
+  logout URL** and the **Redirect URIs** list. Add your OCM address with a
+  trailing slash, for example `https://ocm.example.org/cms/`.
+* **Any other provider.** Add the same address to whatever the provider calls
+  its post-logout redirect URI list.
+
+What it does:
+
+* Only accounts whose `auth_method` is `sso` are sent to the provider. A
+  password account signs out exactly as before.
+* The endpoint is read from `end_session_endpoint` in the provider's discovery
+  document. **Google publishes none**, so a Google Workspace deployment ignores
+  this setting and signs out locally. Google's own sign-out URL would sign the
+  user out of Gmail, Drive and everything else, which is not what a case
+  management system should do to somebody's whole account.
+* The return address is built from the `canonical_url` setting, not from the
+  browser's `Host` header, so it always matches the value you registered.
+* If the provider is unreachable, or publishes no end-session endpoint, sign-out
+  falls back to the local one. Nothing stops somebody signing out.
+
+Each redirect is recorded in the audit log as `sso.logout.redirect`.
+
+Leave this off if the same provider signs people in to other applications and
+you do not want an OCM sign-out to sign them out of those too.
 
 ## When it does not work
 
@@ -322,6 +356,7 @@ on the Single Sign-On section of **System > Settings**.
 | `sso_discovery_url` | optional override |
 | `sso_autobind_by_email` | `1` or `0` |
 | `sso_autobind_domains` | space or comma separated |
+| `sso_single_logout` | `1` or `0`. Sign out at the provider as well. See [Signing out](#signing-out). |
 | `sso_allow_insecure_transport` | **no field, and do not set it.** It allows an `http://` provider, and exists so an automated test can stand up a local one. |
 
 ---
