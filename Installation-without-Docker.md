@@ -144,7 +144,7 @@ sudo cp /var/www/html/cms-custom/config/settings.php.example \
 sudo nano /var/www/html/cms-custom/config/settings.php
 ```
 
-Seven keys, and only these seven live in this file:
+Seven keys, and almost nothing else lives in this file:
 
 ```php
 <?php
@@ -175,9 +175,29 @@ sudo chown root:www-data /var/www/html/cms-custom/config/settings.php
 sudo chmod 640 /var/www/html/cms-custom/config/settings.php
 ```
 
+One more key belongs here if anybody will use two-factor authentication: the
+value that encrypts their authenticator secrets. It is kept out of the database
+on purpose, so a stolen database dump does not hand over everybody's second
+factor. Add it now, while you are in the file:
+
+```php
+'totp_encryption_key' => 'BASE64-OF-32-RANDOM-BYTES',
+```
+
+Generate the value on the server:
+
+```
+php -r 'echo base64_encode(random_bytes(32)), "\n";'
+```
+
+Back it up with the database and separately from it. See
+[Multi-Factor Authentication](Multi-Factor-Authentication).
+
 Everything else — timezone, session timeout, password rules, the organization
 name — is in the database and is edited in the application under System
-Settings.
+Settings. That includes the sign-in options:
+[Multi-Factor Authentication](Multi-Factor-Authentication) and
+[Single Sign-On](Single-Sign-On).
 
 ## 5. Configure Apache
 
@@ -298,7 +318,10 @@ OCM_URL=https://your-server/cms OCM_USER=admin OCM_PASSWORD=your-password \
 
 It logs in, checks that a wrong password is refused, loads the main pages, and
 checks that the configuration directory is not reachable over the web. Expect
-`23 passed, 0 failed`.
+`86 passed, 0 failed`. A further 155 checks need to run a query against the
+database, and they report as skipped here: they reach it through the `db`
+container of a Docker install, which an install done this way does not have. A
+Docker install reports `241 passed, 0 failed`.
 
 That last check is worth running on any install you did by hand. A missing
 `Require all denied` is the single easiest way to publish your database

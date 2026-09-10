@@ -8,6 +8,11 @@ OCM is a case management system for not-for-profit legal aid organizations. It r
 * [[Installation without Docker]] — Apache, PHP and MariaDB on a server you manage.
 * [[Admin Manual - Preparing the Server | Preparing the Server]] — what OCM needs, and how to size it.
 
+=== Signing in ===
+
+* [[Multi-Factor Authentication]] — a TOTP code on top of the password.
+* [[Single Sign-On]] — OpenID Connect instead of the password, against Google Workspace, Microsoft Entra ID, or any other OpenID Connect provider.
+
 === Manuals ===
 
 * [[OCM User Manual]] — for the people using it day to day: intakes, cases, calendar, reports.

@@ -65,8 +65,10 @@ that the configuration directory is not reachable over the web:
 tests/smoke.sh
 ```
 
-It should end with `23 passed, 0 failed`. If it cannot find the password, pass
-it in:
+It should end with `241 passed, 0 failed` and no skipped sections. It finds the
+admin password and the database password by itself: the password from the app
+log, and the database credentials from the `.env` file you just wrote. If it
+cannot find the admin password, pass it in:
 
 ```
 OCM_PASSWORD='the password from the log' tests/smoke.sh
@@ -116,6 +118,7 @@ the ones that matter.
 | `DB_NAME` | `cms` | Set before the first start or not at all. |
 | `DB_USER` | `ocm` | Same. |
 | `BASE_URL` | `/cms` | The URL path the site is served under. |
+| `TOTP_ENCRYPTION_KEY` | *(generated)* | Encrypts staff two-factor secrets. Leave it blank unless you run more than one app container. See [Multi-Factor Authentication](Multi-Factor-Authentication). |
 
 `HTTP_BIND` defaults to `127.0.0.1`, so the site is reachable only from the
 machine running Docker. That is deliberate. Changing it to `0.0.0.0` publishes
@@ -130,6 +133,10 @@ Every other setting — timezone, session timeout, password rules, the
 organization name — lives in the `settings` table and is edited in the
 application, under System Settings. See
 [Admin Manual - Configuration](Admin-Manual---Configuration).
+
+Sign-in options are in the `settings` table too, and each has its own page:
+[Multi-Factor Authentication](Multi-Factor-Authentication) and
+[Single Sign-On](Single-Sign-On).
 
 ## Day-to-day commands
 
@@ -239,7 +246,11 @@ your environment:
    as a control. The control is the proxy: terminate TLS there, and do not let
    plain HTTP reach the container at all.
 2. **Backups.** The commands above are manual. Schedule them, send the output
-   off the machine, and restore one to confirm it works.
+   off the machine, and restore one to confirm it works. If anybody uses
+   two-factor authentication, back the key in the `cms-custom` volume up as
+   well, and separately from the database — a restore without it makes every
+   enrolled secret undecryptable. See
+   [Multi-Factor Authentication](Multi-Factor-Authentication).
 3. **Updates.** `docker compose pull && docker compose up -d --build` picks up
    base-image security patches. Nothing does this for you.
 
