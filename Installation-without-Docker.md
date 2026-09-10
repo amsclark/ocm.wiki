@@ -115,14 +115,34 @@ Two directories, and the split matters. `cms` is the application, replaced
 wholesale on upgrade. `cms-custom` is yours — configuration, templates,
 letterhead — and is never overwritten.
 
-Load the schema:
+Load the schema, then the upgrades:
 
 ```
-mysql -uocm -p cms < /var/www/html/cms/app/sql/install/new_install.sql
+cd /var/www/html/cms/app/sql
+mysql -uocm -p cms < install/new_install.sql
+
+sed -e 's/#.*$//' -e '/^[[:space:]]*$/d' upgrades/APPLY_IN_ORDER \
+    | sed -e 's|^|source upgrades/|' \
+    | mysql -uocm -p cms
 ```
 
-One file. The old documentation lists five (`structure.sql`,
-`default-user.sql`, and so on); they were combined years ago.
+`new_install.sql` is one file. The old documentation lists five
+(`structure.sql`, `default-user.sql`, and so on); they were combined years ago.
+
+The second step is not optional, and skipping it is not a small mistake. The
+base schema is the 2019 one. Everything added since then — the audit log, the
+CSRF token store, two-factor authentication, single sign-on, the peer transfer
+settings — arrives as a file in `upgrades/`, and `APPLY_IN_ORDER` lists the ones
+that are safe to run in the order to run them in. Without them the application
+does start, and then refuses every form submission, because the token check
+fails closed when its table is missing. The Docker entrypoint reads the same
+file, so an install done by hand ends up with the same schema as a container
+one.
+
+Do not run the `pika<version>.sql` files in that directory. Those step one
+release to the next, they are not safe to re-run, and replaying an old one over
+a current schema will damage it. `APPLY_IN_ORDER` deliberately does not list
+them.
 
 Ownership. The web server needs to write uploads and temporary files, and needs
 to read everything else without being able to write it:
@@ -197,7 +217,8 @@ Everything else — timezone, session timeout, password rules, the organization
 name — is in the database and is edited in the application under System
 Settings. That includes the sign-in options:
 [Multi-Factor Authentication](Multi-Factor-Authentication) and
-[Single Sign-On](Single-Sign-On).
+[Single Sign-On](Single-Sign-On). Transferring a case to another OCM
+installation has its own page too: [Peer Case Transfer](Peer-Case-Transfer).
 
 ## 5. Configure Apache
 
@@ -318,10 +339,10 @@ OCM_URL=https://your-server/cms OCM_USER=admin OCM_PASSWORD=your-password \
 
 It logs in, checks that a wrong password is refused, loads the main pages, and
 checks that the configuration directory is not reachable over the web. Expect
-`86 passed, 0 failed`. A further 155 checks need to run a query against the
+`86 passed, 0 failed`. A further 175 checks need to run a query against the
 database, and they report as skipped here: they reach it through the `db`
 container of a Docker install, which an install done this way does not have. A
-Docker install reports `241 passed, 0 failed`.
+Docker install reports `261 passed, 0 failed`.
 
 That last check is worth running on any install you did by hand. A missing
 `Require all denied` is the single easiest way to publish your database
@@ -346,6 +367,19 @@ sudo rsync -a --delete \
 ```
 
 `cms-custom` is never touched by an upgrade.
+
+Then re-run the upgrade list. Every file in it is safe to run again, so running
+the whole list is the normal way to upgrade the schema — there is nothing to
+work out about which ones are new:
+
+```
+cd /var/www/html/cms/app/sql
+sed -e 's/#.*$//' -e '/^[[:space:]]*$/d' upgrades/APPLY_IN_ORDER \
+    | sed -e 's|^|source upgrades/|' \
+    | mysql -uocm -p cms
+```
+
+Then run `tests/smoke.sh` from the checkout in `/opt/ocm`.
 
 ## When it does not work
 

@@ -65,7 +65,7 @@ that the configuration directory is not reachable over the web:
 tests/smoke.sh
 ```
 
-It should end with `241 passed, 0 failed` and no skipped sections. It finds the
+It should end with `261 passed, 0 failed` and no skipped sections. It finds the
 admin password and the database password by itself: the password from the app
 log, and the database credentials from the `.env` file you just wrote. If it
 cannot find the admin password, pass it in:
@@ -136,7 +136,8 @@ application, under System Settings. See
 
 Sign-in options are in the `settings` table too, and each has its own page:
 [Multi-Factor Authentication](Multi-Factor-Authentication) and
-[Single Sign-On](Single-Sign-On).
+[Single Sign-On](Single-Sign-On). So is transferring a case to another OCM
+installation: see [Peer Case Transfer](Peer-Case-Transfer).
 
 ## Day-to-day commands
 
