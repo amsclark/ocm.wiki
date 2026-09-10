@@ -15,6 +15,7 @@ OCM is a case management system for not-for-profit legal aid organizations. It r
 * [[Re-Authentication]] — the password is asked for again before a password change, a user edit, or a settings change.
 * [[Session Address Pin]] — a session only continues from the network and the browser it started in.
 * [[Forced Password Change]] — a password an administrator set has to be replaced by its owner at the next sign-in.
+* [[Breached Password Check]] — a new password is checked against the Have I Been Pwned index before it is accepted.
 
 === Sending cases to another organization ===
 
